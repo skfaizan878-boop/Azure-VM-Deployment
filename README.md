@@ -1,77 +1,159 @@
-# Azure-VM-Deployment
-Azure Virtual Machine Deployment and Network Configuration
+# Azure VM Deployment with Private Networking and Point-to-Site VPN
 
+A hands-on Microsoft Azure project demonstrating Windows Virtual Machine deployment, network security configuration, private connectivity through Point-to-Site VPN, and Azure Backup configuration.
 
 ## Project Overview
-This project demonstrates the deployment and configuration of a Windows Virtual Machine in Microsoft Azure. It covers virtual network creation, subnet configuration, Network Security Group (NSG) rules, and secure VM connectivity.
+
+This project demonstrates how to deploy and manage a Windows Virtual Machine in Microsoft Azure using private networking.
+
+The project includes creating an Azure Resource Group, Virtual Network, Subnets, Network Security Group, Virtual Network Gateway, and configuring certificate-based Point-to-Site VPN connectivity to access a private Azure VM.
 
 ## Project Objectives
-- Deploy a Windows Virtual Machine in Azure.
-- Create and configure an Azure Virtual Network.
-- Configure subnets and private IP addressing.
-- Implement Network Security Group rules.
-- Understand secure network connectivity and VM access.
 
-## Azure Services Used
+- Deploy a Windows Virtual Machine in Microsoft Azure.
+- Create and configure an Azure Virtual Network and Subnet.
+- Configure Network Security Groups and inbound security rules.
+- Deploy an Azure VPN Gateway.
+- Configure Point-to-Site VPN using certificate authentication.
+- Establish secure connectivity from a Windows PC to Azure.
+- Access a private VM using Remote Desktop Protocol (RDP).
+- Configure Azure Backup for VM protection.
+
+## Azure Services and Technologies Used
+
 - Azure Virtual Machines
 - Azure Virtual Network (VNet)
 - Azure Subnets
 - Network Security Groups (NSG)
+- Azure Virtual Network Gateway
+- Point-to-Site VPN
+- Azure VPN Client
 - Azure Resource Groups
-- Azure Portal
+- Azure Backup
+- Windows Server
+- Remote Desktop Protocol (RDP)
+- Windows PowerShell
+- X.509 Certificates
+
+## Project Architecture
+
+Windows PC → Point-to-Site VPN → Azure VPN Gateway → Azure Virtual Network → Private Windows VM
 
 ## Implementation Steps
 
 ### 1. Create Resource Group
-- Open Azure Portal.
-- Search for Resource Groups.
-- Create a new Resource Group.
-- Select the required Azure region.
+
+- Created Resource Group: `RG-Azure-VM-Project`
+- Selected Central India region.
+- Used the Resource Group to organise Azure resources.
 
 ### 2. Create Virtual Network
-- Create an Azure Virtual Network.
-- Configure the address space.
-- Create a subnet.
-- Configure private IP addressing.
 
-### 3. Deploy Virtual Machine
-- Create a Windows Virtual Machine.
-- Select VM size and operating system.
-- Configure networking.
-- Connect the VM to the created VNet and subnet.
+- Created Virtual Network: `VNet-Azure-Project`
+- Configured address space: `10.0.0.0/16`
+- Created subnet: `Subnet-VM`
+- Configured subnet range: `10.0.1.0/24`
 
-### 4. Configure Network Security Group
-- Create or associate an NSG.
-- Configure inbound security rules.
-- Configure outbound security rules.
-- Allow only the required network traffic.
+### 3. Configure Network Security Group
 
-### 5. Test VM Connectivity
-- Verify VM deployment status.
-- Check private IP connectivity.
-- Test remote access using the configured connection method.
+- Created NSG: `NSG-Azure-Project`
+- Associated NSG with the VM subnet.
+- Reviewed default inbound security rules.
+- Created a custom RDP inbound rule:
+  - Rule Name: `Allow-RDP-Private`
+  - Priority: 300
+  - Protocol: TCP
+  - Destination Port: 3389
+  - Action: Allow
+  - Source: `10.0.0.0/16`
+
+### 4. Deploy Windows Virtual Machine
+
+- Created Windows Server Virtual Machine: `VM-Azure-Project`
+- Deployed the VM inside the configured VNet and subnet.
+- Used a private IP address.
+- Did not assign a public IP address.
+- Verified that the VM was running.
+
+### 5. Configure Azure Backup
+
+- Configured Azure Backup for the virtual machine.
+- Used a Recovery Services vault.
+- Selected a backup policy.
+
+### 6. Configure Azure VPN Gateway
+
+- Created Virtual Network Gateway: `VNG-Azure-Project`
+- Gateway Type: VPN
+- VPN Type: Route-based
+- SKU: VpnGw1
+- Created a dedicated `GatewaySubnet`.
+- Configured Point-to-Site VPN.
+
+### 7. Configure Point-to-Site VPN
+
+- Configured VPN address pool: `172.16.201.0/24`
+- Configured certificate-based authentication.
+- Uploaded the root certificate to Azure VPN Gateway.
+- Verified the client certificate and private key.
+- Downloaded the Azure VPN client configuration.
+- Installed the VPN configuration on a Windows PC.
+
+### 8. Test Private Connectivity
+
+- Connected the Windows PC to Azure using Point-to-Site VPN.
+- Verified VPN connectivity.
+- Connected to the Windows VM using Remote Desktop.
+- Accessed the VM through its private IP address without requiring a public IP.
 
 ## Security Considerations
-- Follow the principle of least privilege.
-- Restrict unnecessary inbound traffic.
-- Use secure authentication.
-- Avoid exposing management ports directly to the internet.
+
+- Used private IP addressing for the virtual machine.
+- Avoided exposing RDP directly to the public internet.
+- Used certificate-based VPN authentication.
+- Configured NSG inbound security rules.
+- Kept certificate private keys secure.
+- Followed secure network access practices.
 
 ## Project Outcome
-Successfully documented the deployment workflow for an Azure Windows Virtual Machine with virtual network and network security configurations.
 
-## Screenshots
-Add your actual Azure Portal screenshots here:
+Successfully deployed a Windows Virtual Machine in Azure with private networking and configured Point-to-Site VPN connectivity.
 
-1. Resource Group creation
-2. Virtual Network and subnet configuration
-3. Virtual Machine deployment
-4. Network Security Group rules
-5. VM overview and connectivity test
+Established a VPN connection from a Windows PC and successfully accessed the private Azure VM using RDP.
+
+Configured Azure Backup as part of the VM protection setup.
+
+## Project Screenshots
+
+Screenshots of the actual Azure implementation will be added here.
+
+- Resource Group
+- Virtual Network and Subnet
+- Network Security Group
+- Virtual Machine Overview
+- Private IP Configuration
+- VPN Gateway
+- Point-to-Site VPN Configuration
+- VPN Connected Status
+- Remote Desktop Connection
+- Azure Backup Configuration
 
 ## Key Learnings
-- Azure Virtual Machine deployment.
+
+- Azure VM deployment and management.
 - Virtual Network and subnet configuration.
-- NSG inbound and outbound rules.
 - Private IP addressing.
-- Azure resource management and troubleshooting.
+- NSG inbound security rules.
+- Azure VPN Gateway configuration.
+- Point-to-Site VPN and certificate authentication.
+- Remote Desktop connectivity over private networking.
+- Azure Backup configuration.
+- Azure infrastructure troubleshooting.
+
+## Author
+
+**Faizan Shaikh**
+
+Azure Administrator | IT Support Engineer
+
+GitHub Portfolio: Azure-VM-Deployment

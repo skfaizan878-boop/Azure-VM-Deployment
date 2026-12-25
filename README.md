@@ -125,18 +125,35 @@ Configured Azure Backup as part of the VM protection setup.
 
 ## Project Screenshots
 
-Screenshots of the actual Azure implementation will be added here.
+### 1. Resource Group
+![Resource Group](screenshots/IMG-20261225-WA0009.jpg)
 
-- Resource Group
-- Virtual Network and Subnet
-- Network Security Group
-- Virtual Machine Overview
-- Private IP Configuration
-- VPN Gateway
-- Point-to-Site VPN Configuration
-- VPN Connected Status
-- Remote Desktop Connection
-- Azure Backup Configuration
+### 2. Virtual Network (VNet)
+![Virtual Network](screenshots/IMG-20261225-WA0006.jpg)
+
+### 3. Subnet Configuration
+![Subnet](screenshots/IMG-20261225-WA0008.jpg)
+
+### 4. Network Security Group (NSG)
+![NSG](screenshots/IMG-20261225-WA0012.jpg)
+
+### 5. Azure Virtual Machine
+![Virtual Machine](screenshots/IMG-20261225-WA0007.jpg)
+
+### 6. Virtual Network Gateway (VNG)
+![VPN Gateway](screenshots/IMG-20261225-WA0004.jpg)
+
+### 7. Point-to-Site (P2S) VPN Configuration
+![P2S Configuration](screenshots/IMG-20261225-WA0011.jpg)
+
+### 8. VPN Connection
+![VPN Connection](screenshots/IMG-20261225-WA0005.jpg)
+
+### 9. Remote Desktop Connection (RDP)
+![RDP Connection](screenshots/IMG-20261225-WA0010.jpg)
+
+### 10. Azure Backup
+![Azure Backup](screenshots/IMG-20261225-WA0003.jpg)
 
 ## Key Learnings
 
